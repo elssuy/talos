@@ -6,6 +6,8 @@ package v1alpha1
 
 import "github.com/siderolabs/talos/pkg/machinery/config/config"
 
+// INFO: I need to add Cilium here
+
 // Name implements the config.CNI interface.
 func (c *CNIConfig) Name() string {
 	return c.CNIName
@@ -21,6 +23,11 @@ func (c *CNIConfig) Flannel() config.FlannelCNI {
 	return c.CNIFlannel
 }
 
+// Helm implements the config.CNI interface.
+func (c *CNIConfig) Helm() config.HelmCNI {
+	return c.CNIHelmDeployment
+}
+
 // ExtraArgs implements the config.FlannelCNI interface.
 func (c *FlannelCNIConfig) ExtraArgs() []string {
 	if c == nil {
@@ -28,4 +35,32 @@ func (c *FlannelCNIConfig) ExtraArgs() []string {
 	}
 
 	return c.FlanneldExtraArgs
+}
+
+func (c *HelmConfig) Name() string {
+	if c == nil {
+		return ""
+	}
+	return c.CNIHelmName
+}
+
+func (c *HelmConfig) Url() string {
+	if c == nil {
+		return ""
+	}
+	return c.CNIHelmUrl
+}
+
+func (c *HelmConfig) Version() string {
+	if c == nil {
+		return ""
+	}
+	return c.CNIHelmVersion
+}
+
+func (c *HelmConfig) Values() string {
+	if c == nil {
+		return ""
+	}
+	return c.CNIHelmValues
 }

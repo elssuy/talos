@@ -22,6 +22,8 @@ import (
 	"github.com/siderolabs/talos/pkg/machinery/resources/secrets"
 )
 
+// INFO: Prendre exemple sur ce manifest controller pour faire un helm controller
+
 // ManifestController renders manifests based on templates and config/secrets.
 type ManifestController struct{}
 

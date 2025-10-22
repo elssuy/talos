@@ -55,6 +55,7 @@ message AuthorizationConfigSpec {
 }
 
 // BootstrapManifestsConfigSpec is configuration for bootstrap manifests.
+// INFO: : look
 message BootstrapManifestsConfigSpec {
   string server = 1;
   string cluster_domain = 2;

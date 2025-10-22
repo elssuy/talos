@@ -449,6 +449,7 @@ func ValidateCNI(cni config.CNI) ([]string, error) {
 		result   *multierror.Error
 	)
 
+	// INFO: Look here is the validation of the CNI config section
 	switch cni.Name() {
 	case constants.FlannelCNI:
 		if len(cni.URLs()) != 0 {
@@ -482,6 +483,33 @@ func ValidateCNI(cni config.CNI) ([]string, error) {
 			if err := sideronet.ValidateEndpointURI(u); err != nil {
 				result = multierror.Append(result, err)
 			}
+		}
+
+	case constants.HelmCNI:
+		if len(cni.URLs()) != 0 {
+			warn := fmt.Sprintf(`"urls" field should be empty for %q CNI`, cni.Name())
+			warnings = append(warnings, warn)
+		}
+
+		if len(cni.Flannel().ExtraArgs()) != 0 {
+			err := fmt.Errorf(`"flanneldExtraArgs" field should be empty for %q CNI`, cni.Name())
+			result = multierror.Append(result, err)
+		}
+
+		// INFO: validate the helm deployment options
+		if len(cni.Helm().Name()) != 0 {
+			err := fmt.Errorf(`"name" field should not be empty for %q CNI`, cni.Name())
+			result = multierror.Append(result, err)
+		}
+
+		if len(cni.Helm().Url()) != 0 {
+			err := fmt.Errorf(`"flanneldExtraArgs" field should be empty for %q CNI`, cni.Name())
+			result = multierror.Append(result, err)
+		}
+
+		if len(cni.Helm().Version()) != 0 {
+			err := fmt.Errorf(`"flanneldExtraArgs" field should be empty for %q CNI`, cni.Name())
+			result = multierror.Append(result, err)
 		}
 
 	default:

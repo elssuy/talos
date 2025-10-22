@@ -1806,6 +1806,7 @@ func (CNIConfig) Doc() *encoder.Doc {
 					"flannel",
 					"custom",
 					"none",
+					"helm",
 				},
 			},
 			{
@@ -1822,10 +1823,63 @@ func (CNIConfig) Doc() *encoder.Doc {
 				Description: "description: |\nFlannel configuration options.\n",
 				Comments:    [3]string{"" /* encoder.HeadComment */, "description: |" /* encoder.LineComment */, "" /* encoder.FootComment */},
 			},
+			{
+				Name:        "helm",
+				Type:        "HelmConfig",
+				Note:        "",
+				Description: "CNI Helm deployment\nShould be present for \"helm\", must be empty for \"flannel\", \"none\" and \"custom\"",
+				Comments:    [3]string{"" /* encoder.HeadComment */, "CNI Helm deployment" /* encoder.LineComment */, "" /* encoder.FootComment */},
+			},
 		},
 	}
 
 	doc.AddExample("", clusterCustomCNIExample())
+
+	return doc
+}
+
+func (HelmConfig) Doc() *encoder.Doc {
+	doc := &encoder.Doc{
+		Type:        "HelmConfig",
+		Comments:    [3]string{"" /* encoder.HeadComment */, "Helm represents Helm deployment options" /* encoder.LineComment */, "" /* encoder.FootComment */},
+		Description: "Helm represents Helm deployment options",
+		AppearsIn: []encoder.Appearance{
+			{
+				TypeName:  "CNIConfig",
+				FieldName: "helm",
+			},
+		},
+		Fields: []encoder.Doc{
+			{
+				Name:        "name",
+				Type:        "string",
+				Note:        "",
+				Description: "Name of helm deployment to use",
+				Comments:    [3]string{"" /* encoder.HeadComment */, "Name of helm deployment to use" /* encoder.LineComment */, "" /* encoder.FootComment */},
+			},
+			{
+				Name:        "url",
+				Type:        "string",
+				Note:        "",
+				Description: "URL of the helm chart",
+				Comments:    [3]string{"" /* encoder.HeadComment */, "URL of the helm chart" /* encoder.LineComment */, "" /* encoder.FootComment */},
+			},
+			{
+				Name:        "version",
+				Type:        "string",
+				Note:        "",
+				Description: "Version of the helm chart",
+				Comments:    [3]string{"" /* encoder.HeadComment */, "Version of the helm chart" /* encoder.LineComment */, "" /* encoder.FootComment */},
+			},
+			{
+				Name:        "value",
+				Type:        "string",
+				Note:        "",
+				Description: "Values of the helm chart",
+				Comments:    [3]string{"" /* encoder.HeadComment */, "Values of the helm chart" /* encoder.LineComment */, "" /* encoder.FootComment */},
+			},
+		},
+	}
 
 	return doc
 }
@@ -3823,6 +3877,7 @@ func GetFileDoc() *encoder.FileDoc {
 			EtcdConfig{}.Doc(),
 			ClusterNetworkConfig{}.Doc(),
 			CNIConfig{}.Doc(),
+			HelmConfig{}.Doc(),
 			FlannelCNIConfig{}.Doc(),
 			ExternalCloudProviderConfig{}.Doc(),
 			AdminKubeconfigConfig{}.Doc(),

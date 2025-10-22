@@ -1844,7 +1844,8 @@
           "enum": [
             "flannel",
             "custom",
-            "none"
+            "none",
+            "helm"
           ],
           "title": "name",
           "description": "Name of CNI to use.\n",
@@ -1867,6 +1868,13 @@
           "description": "description: |\nFlannel configuration options.\n",
           "markdownDescription": "description: |\nFlannel configuration options.",
           "x-intellij-html-description": "\u003cp\u003edescription: |\nFlannel configuration options.\u003c/p\u003e\n"
+        },
+        "helm": {
+          "$ref": "#/$defs/v1alpha1.HelmConfig",
+          "title": "helm",
+          "description": "CNI Helm deployment\nShould be present for “helm”, must be empty for “flannel”, “none” and “custom”\n",
+          "markdownDescription": "CNI Helm deployment\nShould be present for \"helm\", must be empty for \"flannel\", \"none\" and \"custom\"",
+          "x-intellij-html-description": "\u003cp\u003eCNI Helm deployment\nShould be present for \u0026ldquo;helm\u0026rdquo;, must be empty for \u0026ldquo;flannel\u0026rdquo;, \u0026ldquo;none\u0026rdquo; and \u0026ldquo;custom\u0026rdquo;\u003c/p\u003e\n"
         }
       },
       "additionalProperties": false,
@@ -2827,6 +2835,41 @@
       "additionalProperties": false,
       "type": "object",
       "description": "FlannelCNIConfig represents the Flannel CNI configuration options."
+    },
+    "v1alpha1.HelmConfig": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "name",
+          "description": "Name of helm deployment to use\n",
+          "markdownDescription": "Name of helm deployment to use",
+          "x-intellij-html-description": "\u003cp\u003eName of helm deployment to use\u003c/p\u003e\n"
+        },
+        "url": {
+          "type": "string",
+          "title": "url",
+          "description": "URL of the helm chart\n",
+          "markdownDescription": "URL of the helm chart",
+          "x-intellij-html-description": "\u003cp\u003eURL of the helm chart\u003c/p\u003e\n"
+        },
+        "version": {
+          "type": "string",
+          "title": "version",
+          "description": "Version of the helm chart\n",
+          "markdownDescription": "Version of the helm chart",
+          "x-intellij-html-description": "\u003cp\u003eVersion of the helm chart\u003c/p\u003e\n"
+        },
+        "value": {
+          "type": "string",
+          "title": "value",
+          "description": "Values of the helm chart\n",
+          "markdownDescription": "Values of the helm chart",
+          "x-intellij-html-description": "\u003cp\u003eValues of the helm chart\u003c/p\u003e\n"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "description": "Helm represents Helm deployment options"
     },
     "v1alpha1.HostDNSConfig": {
       "properties": {

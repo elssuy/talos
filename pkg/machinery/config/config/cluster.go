@@ -47,6 +47,8 @@ type ClusterConfig interface {
 	Discovery() Discovery
 }
 
+// INFO: Ici c'est la config network
+
 // ClusterNetwork defines the requirements for a config that pertains to cluster
 // network options.
 type ClusterNetwork interface {
@@ -66,11 +68,21 @@ type CNI interface {
 	Name() string
 	URLs() []string
 	Flannel() FlannelCNI
+	Helm() HelmCNI
 }
 
 // FlannelCNI defines the requirements for a config that pertains to configure Flannel.
 type FlannelCNI interface {
 	ExtraArgs() []string
+}
+
+// HelmCNI defines the requirements for deploying a CNI with Helm
+type HelmCNI interface {
+	// INFO: Ajouter des fonction d'interface ici
+	Name() string
+	Url() string
+	Version() string
+	Values() string
 }
 
 // APIServer defines the requirements for a config that pertains to apiserver related

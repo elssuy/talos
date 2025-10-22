@@ -1412,6 +1412,10 @@ type ClusterNetworkConfig struct {
 	ServiceSubnet []string `yaml:"serviceSubnets" merge:"replace"`
 }
 
+// INFO: The CNIConfig must be generic or I have to declare a CNICilium config type
+// Neet to make use of helm values as configuration
+// Havo to keep in mind CRDs & Extra deployments
+
 // CNIConfig represents the CNI configuration options.
 type CNIConfig struct {
 	//   description: |
@@ -1420,6 +1424,7 @@ type CNIConfig struct {
 	//     - flannel
 	//     - custom
 	//     - none
+	//     - helm
 	CNIName string `yaml:"name,omitempty"`
 	//   description: |
 	//     URLs containing manifests to apply for the CNI.
@@ -1428,6 +1433,26 @@ type CNIConfig struct {
 	//   description: |
 	//		Flannel configuration options.
 	CNIFlannel *FlannelCNIConfig `yaml:"flannel,omitempty"`
+	//   description: |
+	//     CNI Helm deployment
+	//     Should be present for "helm", must be empty for "flannel", "none" and "custom"
+	CNIHelmDeployment *HelmConfig `yaml:"helm,omitempty"`
+}
+
+// Helm represents Helm deployment options
+type HelmConfig struct {
+	//   description: |
+	//     Name of helm deployment to use
+	CNIHelmName string `yaml:"name,omitempty"`
+	//   description: |
+	//     URL of the helm chart
+	CNIHelmUrl string `yaml:"url,omitempty"`
+	//   description: |
+	//     Version of the helm chart
+	CNIHelmVersion string `yaml:"version,omitempty"`
+	//   description: |
+	//     Values of the helm chart
+	CNIHelmValues string `yaml:"value,omitempty"`
 }
 
 // FlannelCNIConfig represents the Flannel CNI configuration options.

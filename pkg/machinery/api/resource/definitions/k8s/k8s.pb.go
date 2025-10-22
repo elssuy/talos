@@ -417,6 +417,7 @@ func (x *AuthorizationConfigSpec) GetConfig() []*AuthorizationAuthorizersSpec {
 }
 
 // BootstrapManifestsConfigSpec is configuration for bootstrap manifests.
+// INFO: : look
 type BootstrapManifestsConfigSpec struct {
 	state                    protoimpl.MessageState `protogen:"open.v1"`
 	Server                   string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`

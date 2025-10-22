@@ -146,6 +146,7 @@ func (ctrl *Controller) Run(ctx context.Context, drainer *runtime.Drainer) error
 	}
 	defer networkEtcRoot.Close() //nolint:errcheck
 
+	// INFO: Ici tout les controllers sont déclarés
 	for _, c := range []controller.Controller{
 		&block.DevicesController{
 			V1Alpha1Mode: ctrl.v1alpha1Runtime.State().Platform().Mode(),

@@ -24,6 +24,7 @@ const BootstrapManifestsConfigID = resource.ID("manifests")
 type BootstrapManifestsConfig = typed.Resource[BootstrapManifestsConfigSpec, BootstrapManifestsConfigExtension]
 
 // BootstrapManifestsConfigSpec is configuration for bootstrap manifests.
+// INFO: : look
 //
 //gotagsrewrite:gen
 type BootstrapManifestsConfigSpec struct {

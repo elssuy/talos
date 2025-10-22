@@ -291,6 +291,7 @@ func clusterControlPlaneExample() *ControlPlaneConfig {
 	}
 }
 
+// INFO: Look something with flannel. Keep looking to constants
 func clusterNetworkExample() *ClusterNetworkConfig {
 	return &ClusterNetworkConfig{
 		CNI: &CNIConfig{

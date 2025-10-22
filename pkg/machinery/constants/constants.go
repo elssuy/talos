@@ -915,6 +915,9 @@ const (
 	// NoneCNI is the string to indicate that CNI will not be managed by Talos.
 	NoneCNI = "none"
 
+	// HelmCNI is the string to indicate that CNI will be installed via Helm
+	HelmCNI = "helm"
+
 	// CNISELinuxLabel is the SELinux label to be set for CNI configuration overlay mount.
 	CNISELinuxLabel = "system_u:object_r:cni_conf_t:s0"
 
